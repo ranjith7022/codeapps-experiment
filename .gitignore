@@ -1,3 +1,6 @@
+# Local Power Apps deployment target
+/power.config.json
+
 # Logs
 logs
 *.log

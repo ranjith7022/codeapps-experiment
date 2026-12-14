@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "appId": "515de349-dbc9-40ba-b261-bcda481637bd",
+  "appId": "",
   "appDisplayName": "codeapps-explore",
   "region": "prod",
   "appType": "CodeApp",
-  "environmentId": "d1aa74fd-091f-e70a-afaf-a538b868e804",
+  "environmentId": "",
   "description": " ",
   "buildPath": "./dist",
   "buildEntryPoint": "index.html",

@@ -30,22 +30,34 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Configure Power Apps deployment target
+        shell: pwsh
+        env:
+          PA_APP_ID: ${{ secrets.PA_APP_ID }}
+          PA_ENVIRONMENT_ID: ${{ secrets.PA_ENVIRONMENT_ID }}
+        run: |
+          $appId = $env:PA_APP_ID
+          $environmentId = $env:PA_ENVIRONMENT_ID
+          $guid = '[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}'
+          if ($appId -notmatch "^$guid$" -or $appId -eq [guid]::Empty.ToString()) {
+            throw 'PA_APP_ID must be a nonempty GUID.'
+          }
+          if ($environmentId -notmatch "^(Default-)?$guid$" -or
+              ($environmentId -replace '^Default-', '') -eq [guid]::Empty.ToString()) {
+            throw 'PA_ENVIRONMENT_ID must be a valid Power Platform environment ID.'
+          }
+          $config = Get-Content -Raw power.config.template.json | ConvertFrom-Json -AsHashtable
+          $config.appId = $appId
+          $config.environmentId = $environmentId
+          $config | ConvertTo-Json -Depth 100 | Set-Content power.config.json -Encoding utf8NoBOM
+
       - name: Build code app
         run: npm run build
 
       - name: Install Power Apps CLI
         run: npm install --global @microsoft/power-apps-cli@1.5.0 --no-audit --no-fund
 
-      - name: Verify deployment target
-        shell: pwsh
-        run: |
-          $config = Get-Content -Raw power.config.json | ConvertFrom-Json
-          if ($config.environmentId -ne 'd1aa74fd-091f-e70a-afaf-a538b868e804' -or
-              $config.appId -ne '515de349-dbc9-40ba-b261-bcda481637bd') {
-            throw 'Expected codeapps-explore in Ranjith-preview-dev.'
-          }
-
-      - name: Publish to Ranjith-preview-dev
+      - name: Publish code app
         env:
           PA_CLI_USE_SP_AUTH: 'true'
           PA_CLI_SP_CLIENT_ID: ${{ secrets.PA_CLIENT_ID }}
