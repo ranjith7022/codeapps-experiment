@@ -1,0 +1,54 @@
+name: Deploy codeapps-explore
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeapps-explore-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build code app
+        run: npm run build
+
+      - name: Install Power Apps CLI
+        run: npm install --global @microsoft/power-apps-cli@1.5.0 --no-audit --no-fund
+
+      - name: Verify deployment target
+        shell: pwsh
+        run: |
+          $config = Get-Content -Raw power.config.json | ConvertFrom-Json
+          if ($config.environmentId -ne 'd1aa74fd-091f-e70a-afaf-a538b868e804' -or
+              $config.appId -ne '515de349-dbc9-40ba-b261-bcda481637bd') {
+            throw 'Expected codeapps-explore in Ranjith-preview-dev.'
+          }
+
+      - name: Publish to Ranjith-preview-dev
+        env:
+          PA_CLI_USE_SP_AUTH: 'true'
+          PA_CLI_SP_CLIENT_ID: ${{ secrets.PA_CLIENT_ID }}
+          PA_CLI_SP_CLIENT_SECRET: ${{ secrets.PA_CLIENT_SECRET }}
+          PA_CLI_SP_TENANT_ID: ${{ secrets.PA_TENANT_ID }}
+        run: pa app push --non-interactive
