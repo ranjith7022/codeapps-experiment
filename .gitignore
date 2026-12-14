@@ -28,3 +28,20 @@ dist-ssr
 
 # Claude Code
 .claude/settings.local.json
+.env
+.token_cache.bin
+.dataverse/
+__pycache__/
+*.pyc
+solutions/*.zip
+
+# Local editor settings and Dataverse analysis outputs
+/.zed/
+/affected_apis_report.txt
+/other_issues_report.txt
+/change_tracking_scan.csv
+/dataverse-apis.json
+/apis_fresh_ops.json
+/any_collection_ops.json
+/collection_string_ops.json
+/guid_ops.json

@@ -1,0 +1,68 @@
+{
+  "name": "RetrieveEntity",
+  "title": "RetrieveEntity",
+  "type": "Microsoft.PowerApps/dataverseOperation",
+  "properties": {
+    "displayName": "RetrieveEntity",
+    "swagger": {
+      "swagger": "2.0",
+      "info": {
+        "title": "RetrieveEntity",
+        "version": "1.0"
+      },
+      "basePath": "/api/data/v9.2",
+      "paths": {
+        "/RetrieveEntity": {
+          "get": {
+            "operationId": "RetrieveEntity",
+            "parameters": [
+              {
+                "name": "EntityFilters",
+                "in": "query",
+                "required": true,
+                "type": "object",
+                "x-ms-dataverse-type": "LookupType",
+                "x-ms-csdl-type": "mscrm.EntityFilters"
+              },
+              {
+                "name": "LogicalName",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "x-ms-dataverse-type": "StringType",
+                "x-ms-csdl-type": "Edm.String"
+              },
+              {
+                "name": "MetadataId",
+                "in": "query",
+                "required": true,
+                "type": "string",
+                "format": "guid",
+                "x-ms-dataverse-type": "UniqueidentifierType",
+                "x-ms-csdl-type": "Edm.Guid"
+              },
+              {
+                "name": "RetrieveAsIfPublished",
+                "in": "query",
+                "required": true,
+                "type": "boolean",
+                "x-ms-dataverse-type": "BooleanType",
+                "x-ms-csdl-type": "Edm.Boolean"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "schema": {
+                  "type": "object",
+                  "x-ms-dataverse-type": "LookupType",
+                  "x-ms-csdl-type": "mscrm.RetrieveEntityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

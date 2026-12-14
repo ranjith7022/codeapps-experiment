@@ -1,0 +1,44 @@
+{
+  "name": "RetrieveMissingComponents",
+  "title": "RetrieveMissingComponents",
+  "type": "Microsoft.PowerApps/dataverseOperation",
+  "properties": {
+    "displayName": "RetrieveMissingComponents",
+    "swagger": {
+      "swagger": "2.0",
+      "info": {
+        "title": "RetrieveMissingComponents",
+        "version": "1.0"
+      },
+      "basePath": "/api/data/v9.2",
+      "paths": {
+        "/RetrieveMissingComponents": {
+          "get": {
+            "operationId": "RetrieveMissingComponents",
+            "parameters": [
+              {
+                "name": "CustomizationFile",
+                "in": "query",
+                "required": true,
+                "type": "string",
+                "format": "binary",
+                "x-ms-dataverse-type": "FileType",
+                "x-ms-csdl-type": "Edm.Binary"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "schema": {
+                  "type": "object",
+                  "x-ms-dataverse-type": "LookupType",
+                  "x-ms-csdl-type": "mscrm.RetrieveMissingComponentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

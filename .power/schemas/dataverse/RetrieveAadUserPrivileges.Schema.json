@@ -21,6 +21,7 @@
                 "in": "query",
                 "required": true,
                 "type": "string",
+                "format": "guid",
                 "x-ms-dataverse-type": "UniqueidentifierType",
                 "x-ms-csdl-type": "Edm.Guid"
               }

@@ -1,0 +1,51 @@
+{
+  "name": "RetrieveAllEntities",
+  "title": "RetrieveAllEntities",
+  "type": "Microsoft.PowerApps/dataverseOperation",
+  "properties": {
+    "displayName": "RetrieveAllEntities",
+    "swagger": {
+      "swagger": "2.0",
+      "info": {
+        "title": "RetrieveAllEntities",
+        "version": "1.0"
+      },
+      "basePath": "/api/data/v9.2",
+      "paths": {
+        "/RetrieveAllEntities": {
+          "get": {
+            "operationId": "RetrieveAllEntities",
+            "parameters": [
+              {
+                "name": "EntityFilters",
+                "in": "query",
+                "required": true,
+                "type": "object",
+                "x-ms-dataverse-type": "LookupType",
+                "x-ms-csdl-type": "mscrm.EntityFilters"
+              },
+              {
+                "name": "RetrieveAsIfPublished",
+                "in": "query",
+                "required": true,
+                "type": "boolean",
+                "x-ms-dataverse-type": "BooleanType",
+                "x-ms-csdl-type": "Edm.Boolean"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "schema": {
+                  "type": "object",
+                  "x-ms-dataverse-type": "LookupType",
+                  "x-ms-csdl-type": "mscrm.RetrieveAllEntitiesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

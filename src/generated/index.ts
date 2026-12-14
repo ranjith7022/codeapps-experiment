@@ -6,10 +6,26 @@
 // Models
 export * as AccountsModel from './models/AccountsModel';
 export * as CommonModels from './models/CommonModels';
+export * as LocalTimeFromUtcTimeModel from './models/LocalTimeFromUtcTimeModel';
+export * as QueryScheduleModel from './models/QueryScheduleModel';
 export * as RetrieveAadUserPrivilegesModel from './models/RetrieveAadUserPrivilegesModel';
+export * as RetrieveAadUserSetOfPrivilegesByIdsModel from './models/RetrieveAadUserSetOfPrivilegesByIdsModel';
 export * as RetrieveAadUserSetOfPrivilegesByNamesModel from './models/RetrieveAadUserSetOfPrivilegesByNamesModel';
+export * as RetrieveAllEntitiesModel from './models/RetrieveAllEntitiesModel';
+export * as RetrieveCurrentOrganizationModel from './models/RetrieveCurrentOrganizationModel';
+export * as RetrieveEntityModel from './models/RetrieveEntityModel';
+export * as RetrieveEnvironmentVariableValueModel from './models/RetrieveEnvironmentVariableValueModel';
+export * as RetrieveMissingComponentsModel from './models/RetrieveMissingComponentsModel';
 
 // Services
 export * from './services/AccountsService';
+export * from './services/LocalTimeFromUtcTimeService';
+export * from './services/QueryScheduleService';
 export * from './services/RetrieveAadUserPrivilegesService';
+export * from './services/RetrieveAadUserSetOfPrivilegesByIdsService';
 export * from './services/RetrieveAadUserSetOfPrivilegesByNamesService';
+export * from './services/RetrieveAllEntitiesService';
+export * from './services/RetrieveCurrentOrganizationService';
+export * from './services/RetrieveEntityService';
+export * from './services/RetrieveEnvironmentVariableValueService';
+export * from './services/RetrieveMissingComponentsService';

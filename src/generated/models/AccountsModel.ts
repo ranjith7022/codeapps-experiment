@@ -251,8 +251,6 @@ export interface AccountsBase {
   name: string;
   numberofemployees?: number;
   overriddencreatedon?: string;
-  ownerid: string;
-  owneridtype: string;
   ownershipcode?: Accountsownershipcode;
   "ParentAccountId@odata.bind"?: string;
   participatesinworkflow?: boolean;
@@ -348,7 +346,9 @@ export interface Accounts extends AccountsBase {
   msa_managingpartneridname?: string;
   msa_managingpartneridyominame?: string;
   onholdtime?: number;
+  ownerid: string;
   owneridname: string;
+  owneridtype: string;
   owneridyominame: string;
   ownershipcodename?: string;
   owningbusinessunitname?: string;
